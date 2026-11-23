@@ -13,7 +13,7 @@ export const SITE = {
   /** cal.com 30-minute consultation link, shown on qualifier results. TODO: add it. */
   /** Our community and memberships live on Buy Me a Coffee for now (Whop later). */
   community: { name: "Streets 2 Entrepreneurs", url: "https://buymeacoffee.com/streets2entrepreneurs/membership" },
-  consultBookingUrl: null as string | null,
+  consultBookingUrl: "https://cal.com/bookme-daniel/ai-consultation-smb" as string | null,
 
   agent: {
     name: "Ruth Dorval",
@@ -24,10 +24,12 @@ export const SITE = {
   },
 
   creditHelp: {
-    /** TODO: cal.com link for credit repair calls. */
-    bookingUrl: null as string | null,
-    /** TODO: affiliate product links for credit building tools. */
-    affiliateLinks: [] as { label: string; href: string }[],
+    bookingUrl: "https://cal.com/bookme-daniel/ai-consultation-smb" as string | null,
+    affiliateLinks: [
+      { label: "IdentityIQ — check all 3 credit reports ($1 trial)", href: "https://www.identityiq.com/securepreferred.aspx?offercode=4312970R" },
+      { label: "Credit Repair Cloud — credit repair software", href: "https://get.creditrepaircloud.com/naq3utx717o0" },
+      { label: "Rent Reporters — get your rent payments reported", href: "https://prf.hn/click/camref:1101l3G9fN" },
+    ] as { label: string; href: string }[],
   },
 
   auctionsInternationalUrl: "https://www.auctionsinternational.com/liveauctions/",
