@@ -46,6 +46,18 @@ export function CreditHelp() {
               </dd>
             </div>
           )}
+          {SITE.creditHelp.businessLinks.length > 0 && (
+            <div className="py-5">
+              <dt className="font-semibold text-white">Want to start a credit repair business?</dt>
+              <dd className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+                {SITE.creditHelp.businessLinks.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener sponsored" className="underline underline-offset-4 decoration-goldenrod hover:text-white">
+                    {l.label}
+                  </a>
+                ))}
+              </dd>
+            </div>
+          )}
         </dl>
       </div>
     </section>

@@ -11,6 +11,8 @@ import {
 import { sendConfirmation, sendLeadEmail } from "@/lib/send-lead-email"
 import { SITE } from "@/lib/site"
 import { getSupabase } from "@/lib/supabase-server"
+import { scheduleLeadFollowups } from "@/lib/lead-followups"
+import { FALLBACK_FROM } from "@/lib/send-lead-email"
 
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
@@ -118,6 +120,10 @@ export async function POST(req: Request) {
 
   // 3) Confirmation to the person (only works once a domain is verified in Resend)
   await sendConfirmation(data.email, sentFrom, confirmationEmail(data, outcome))
+
+  // 4) Day-2 and day-5 follow-ups (skipped on Resend's test sender, which can't reach visitors)
+  if (sentFrom !== FALLBACK_FROM) await scheduleLeadFollowups(data.email, data.name, outcome, sentFrom)
+  else console.warn("[lead] visitor emails skipped: verify your domain in Resend and set LEAD_FROM_EMAIL")
 
   return NextResponse.json({ ok: true, outcome })
 }

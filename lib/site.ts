@@ -24,11 +24,17 @@ export const SITE = {
   },
 
   creditHelp: {
-    bookingUrl: "https://cal.com/bookme-daniel/ai-consultation-smb" as string | null,
+    /** Free credit repair chat (cal.com). */
+    bookingUrl: "https://cal.com/bookme-daniel/credit-repair-chat" as string | null,
+    /** For people fixing their own credit. */
     affiliateLinks: [
       { label: "IdentityIQ — check all 3 credit reports ($1 trial)", href: "https://www.identityiq.com/securepreferred.aspx?offercode=4312970R" },
-      { label: "Credit Repair Cloud — credit repair software", href: "https://get.creditrepaircloud.com/naq3utx717o0" },
       { label: "Rent Reporters — get your rent payments reported", href: "https://prf.hn/click/camref:1101l3G9fN" },
+    ] as { label: string; href: string }[],
+    /** Only for people who want to start a credit repair business — not shown to buyers fixing their own credit. */
+    businessLinks: [
+      { label: "Credit Repair AI Agent — our done-for-you agent setup", href: "https://futuristicwealth.gumroad.com/l/credit-repair-ai-agent" },
+      { label: "Credit Repair Cloud — software to run a credit repair business", href: "https://get.creditrepaircloud.com/naq3utx717o0" },
     ] as { label: string; href: string }[],
   },
 
