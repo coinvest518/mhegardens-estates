@@ -29,7 +29,6 @@ export const SITE = {
     /** For people fixing their own credit. */
     affiliateLinks: [
       { label: "IdentityIQ — check all 3 credit reports ($1 trial)", href: "https://www.identityiq.com/securepreferred.aspx?offercode=4312970R" },
-      { label: "Rent Reporters — get your rent payments reported", href: "https://prf.hn/click/camref:1101l3G9fN" },
     ] as { label: string; href: string }[],
     /** Only for people who want to start a credit repair business — not shown to buyers fixing their own credit. */
     businessLinks: [
