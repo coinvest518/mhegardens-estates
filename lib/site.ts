@@ -19,6 +19,7 @@ export const SITE = {
     name: "Ruth Dorval",
     company: "Open Doors LLC",
     languages: "English and Haitian Creole",
+    email: "opendoorswithruth@gmail.com",
     /** TODO: Ruth's cal.com link for buyer/seller consults. */
     bookingUrl: null as string | null,
   },

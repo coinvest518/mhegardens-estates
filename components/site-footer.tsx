@@ -55,6 +55,9 @@ export function SiteFooter() {
             <p>
               Partner agent: {SITE.agent.name}, {SITE.agent.company}
             </p>
+            <a href={`mailto:${SITE.agent.email}`} className="block break-all text-white hover:underline underline-offset-4 decoration-goldenrod">
+              {SITE.agent.email}
+            </a>
             <p>Albany and the Capital Region</p>
           </div>
         </div>
