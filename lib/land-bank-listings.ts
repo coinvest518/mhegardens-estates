@@ -22,7 +22,7 @@ export type LandBankTeaser = Pick<LandBankListing, "neighborhood" | "city" | "pr
 /** Properties shown to everyone. The rest need a free account. */
 export const PUBLIC_LISTING_COUNT = 3
 
-const UA = "MHEGardensListings/1.0 (+https://www.mhegardens.xyz)"
+const UA = "MHEGardensListings/1.0 (+https://mhegardens.xyz)"
 
 async function fetchList(): Promise<LandBankList> {
   const page = await fetch(LAND_BANK.links.forSaleList, {
