@@ -226,11 +226,94 @@ export const AUCTION_EVENTS: AuctionEvent[] = [
     faqUrl: "https://auctionftp2.com/index.php/s/9Ji6TTyaJ9tfwfW",
     notes: "Auction link coming soon.",
   },
+  // Added Dec 4, 2026 from Collar City, Manasse, Absolute Auctions & Realty and county pages.
+  {
+    "id": "schenectady-county-glenville-sheriff-sale-2026-12-14",
+    "title": "Notice of Sheriff Sale (NYS Supreme Court): 8 Ralmar Drive, Glenville, NY",
+    "county": "Schenectady County",
+    "eventType": "Online only",
+    "openDate": "December 11, 2026",
+    "closeDate": "December 14, 2026 11:00 AM",
+    "registrationDue": "See the auction page",
+    "registrationUrl": "https://collarcityauctions.com/servlet/ShowRegisterForm.do?auctionId=1293",
+    "auctionUrl": "https://collarcityauctions.com/servlet/Search.do?auctionId=1293",
+    "notes": "Run by Collar City Auctions. One single-family ranch home (3 bed, 1.5 bath, 2-car garage) sold by court order. A tenant lives there, so drive by only and do not go inside. Registration is open now and bidding opens December 11. Bidding starts closing December 14 at 11 AM. The contract must be signed by December 17 at 4 PM. No start time is posted for December 11."
+  },
+  {
+    "id": "tioga-county-tax-foreclosure-2026-12-17",
+    "title": "Tioga County Real Property Tax Foreclosure Auction (35 properties)",
+    "county": "Tioga County",
+    "eventType": "Live + online",
+    "openDate": "",
+    "closeDate": "December 17, 2026 6:00 PM",
+    "registrationDue": "December 15, 2026 12:00 PM (online bidders only; in-person registration starts 5:00 PM on auction day)",
+    "registrationUrl": "https://www.manasseauctions.com/details/RPTC2026.htm",
+    "auctionUrl": "https://www.manasseauctions.com/details/RPTC2026.htm",
+    "notes": "Run by Mel Manasse & Son Auctioneers. Live auction in Owego (Town of Owego Highway Dept./Shared Service Building, 2354 State Route 434) with online bidding. Buyer's premium is 7%. If you win at $3,000 or less, you pay in full on the spot. Above $3,000, you pay $3,000 plus 10% of the amount over $3,000 that day. Closings must be done by January 15, 2027. Sold as-is with a quit claim deed. Call the auction company for online-bidding terms."
+  },
+  {
+    "id": "essex-county-tax-foreclosure-2027-tba",
+    "title": "Essex County Tax Foreclosure Real Estate Live Auction with Online Bidding",
+    "county": "Essex County",
+    "eventType": "Live + online",
+    "openDate": "",
+    "closeDate": "TBA",
+    "registrationDue": "See the auction page",
+    "registrationUrl": "https://aarauctions.com/servlet/ShowRegisterForm.do?auctionId=8537",
+    "auctionUrl": "https://aarauctions.com/servlet/Search.do?auctionId=8537",
+    "notes": "Run by Absolute Auctions & Realty (NYSAuctions.com). Date not set. The auction page says 'December Date TBD' and that a judge has not signed the order yet, so a new date is pending. The auctioneer's listing card still shows 'Wed, Jan. 20, 2027, 10:00 AM', but don't rely on it. Venue: Best Western Plus Ticonderoga Inn & Suites, 260 Burgoyne Rd, Ticonderoga, or bid online. Essex's last auction was January 21, 2026. Date not final yet."
+  },
+  {
+    "id": "orleans-county-tax-foreclosure-2027-02-16",
+    "title": "Orleans County Tax Foreclosure Real Estate Live Auction with Online Bidding",
+    "county": "Orleans County",
+    "eventType": "Live + online",
+    "openDate": "February 12, 2027 10:00 AM",
+    "closeDate": "February 16, 2027 10:00 AM",
+    "registrationDue": "See the auction page",
+    "registrationUrl": "https://aarauctions.com/servlet/ShowRegisterForm.do?auctionId=8940",
+    "auctionUrl": "https://aarauctions.com/servlet/Search.do?auctionId=8940",
+    "notes": "Run by Absolute Auctions & Realty (NYSAuctions.com). Online bidding opens Friday, February 12 at 10 AM. The live auction is Tuesday, February 16 at 10 AM at the Trolley Building, 12690 State Route 31, Albion. In-person registration opens at 8 AM. Property showings are Monday, February 15. Online bidders must register and finish an e-signed Internet Bidding Packet. Western NY, not the Capital Region."
+  },
+  {
+    "id": "jefferson-county-tax-foreclosure-2027-06",
+    "title": "Jefferson County Real Property Tax Foreclosure Auction 2027",
+    "county": "Jefferson County",
+    "eventType": "Online only",
+    "openDate": "",
+    "closeDate": "June 2027 (tentative)",
+    "registrationDue": "See the auction page",
+    "registrationUrl": "https://www.jeffersoncountyny.gov/annual-jefferson-county-tax-foreclosure-auction",
+    "auctionUrl": "https://www.jeffersoncountyny.gov/annual-jefferson-county-tax-foreclosure-auction",
+    "notes": "Run by Jefferson County (2026 sale was run by Brzostek's Auction Service). The county says the 2027 auction is tentatively June 2027 and will be a virtual online auction. The property list link is not live yet. Questions: Jefferson County Tax Enforcement, (315) 785-5116. North Country, not the Capital Region. Date not final yet."
+  },
+  {
+    "id": "fulton-county-tax-foreclosure-2027-tba",
+    "title": "Fulton County Real Property Tax Foreclosure Auction (next auction)",
+    "county": "Fulton County",
+    "eventType": "Online only",
+    "openDate": "",
+    "closeDate": "TBA (county says auctions are usually held in June)",
+    "registrationDue": "See the auction page",
+    "registrationUrl": "https://www.fultoncountyny.gov/real-property-tax-foreclosure-auctions",
+    "auctionUrl": "https://www.fultoncountyny.gov/real-property-tax-foreclosure-auctions",
+    "notes": "Run by Fulton County (2026 sale was run by Collar City Auctions). The county page says auctions are online only and usually in June. Its 'tentative date' line (April 27, 2026) is out of date, and no 2027 date is posted. Sold as-is with a quit claim deed. Bidders who owe Fulton County back taxes must pay them before closing. Its 2026 auction was on Collar City Auctions. Date not final yet."
+  },
 ]
+/** A close date only counts when it names a day ("December 17, 2026"), so "June 2027 (tentative)" or "TBA" stay undated. */
+export function closeTime(e: Pick<AuctionEvent, "closeDate">): number {
+  return /[A-Za-z]+ \d{1,2}, \d{4}/.test(e.closeDate) ? new Date(e.closeDate).getTime() : Number.NaN
+}
+
 /** Auctions that haven't closed yet, soonest-closing first. */
 export function getUpcomingAuctions(now = Date.now()): AuctionEvent[] {
   return AUCTION_EVENTS.filter((e) => {
-    const closes = new Date(e.closeDate).getTime()
+    const closes = closeTime(e)
     return Number.isNaN(closes) || closes >= now
-  }).sort((a, b) => new Date(a.closeDate).getTime() - new Date(b.closeDate).getTime())
+  }).sort((a, b) => {
+    // Dates still to be set ("TBA", "June 2027 (tentative)") go last.
+    const ta = closeTime(a)
+    const tb = closeTime(b)
+    return (Number.isNaN(ta) ? Infinity : ta) - (Number.isNaN(tb) ? Infinity : tb)
+  })
 }

@@ -27,12 +27,12 @@ const GROUPS = [
 
 export function WhoWeHelp() {
   return (
-    <section id="who" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-20">
+    <section id="who" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-28">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl sm:text-4xl font-bold text-pine text-balance max-w-2xl">Buying, selling or investing</h2>
         <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
           {GROUPS.map((g) => (
-            <div key={g.id} id={g.id} className="border-t-4 border-goldenrod pt-5 scroll-mt-24 flex flex-col">
+            <div key={g.id} id={g.id} className="border-t-4 border-goldenrod pt-5 scroll-mt-28 flex flex-col">
               <h3 className="text-2xl font-semibold text-pine">{g.title}</h3>
               <ul className="mt-4 space-y-2.5 flex-1">
                 {g.points.map((p) => (

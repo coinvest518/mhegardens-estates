@@ -170,3 +170,33 @@
     padding-bottom: 76px;
   }
 }
+
+/* Auction ticker: the row is doubled, so sliding by half loops seamlessly. */
+@keyframes ticker-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker-slide 48s linear infinite;
+}
+.ticker {
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+.ticker:is(:hover, :focus-within) .ticker-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+  .ticker {
+    overflow-x: auto;
+  }
+  .ticker-dup {
+    display: none;
+  }
+}

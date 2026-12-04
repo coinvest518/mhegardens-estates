@@ -185,3 +185,6 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     </div>
   )
 }
+
+// Rebuild every 6 hours so the header ticker drops closed auctions.
+export const revalidate = 21600

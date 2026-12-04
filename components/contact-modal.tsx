@@ -211,7 +211,8 @@ function ContactForm({
           <Checkbox id={`c-consent-${topic}`} checked={consent} onCheckedChange={(v) => { setConsent(v === true); fix("consent") }} className="mt-0.5" />
           <Label htmlFor={`c-consent-${topic}`} className="text-sm font-normal leading-snug text-slate">
             I agree to be contacted by {SITE.name} and its partner agent, {SITE.agent.name} of {SITE.agent.company}, by phone,
-            text or email about my request.
+            text or email about my request. See our <a href="/legal/terms" target="_blank" className="underline underline-offset-2">Terms</a> and{" "}
+                <a href="/legal/privacy" target="_blank" className="underline underline-offset-2">Privacy Policy</a>.
           </Label>
         </div>
         {errors.consent && <p className="text-sm text-destructive">{errors.consent}</p>}

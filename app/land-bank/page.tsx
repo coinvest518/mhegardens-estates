@@ -111,7 +111,7 @@ export default async function LandBankPage() {
           </div>
         </section>
 
-        <section id="list" className="scroll-mt-24 px-5 pb-16 sm:px-6 lg:px-8">
+        <section id="list" className="scroll-mt-28 px-5 pb-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl">
             {stats.total > 0 ? (
               <>
@@ -156,7 +156,7 @@ export default async function LandBankPage() {
           </div>
         </section>
 
-        <section id="apply" className="scroll-mt-24 bg-mist px-5 py-16 sm:px-6 lg:px-8">
+        <section id="apply" className="scroll-mt-28 bg-mist px-5 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl">
             <h2 className="text-3xl font-bold text-pine md:text-4xl">How to apply</h2>
             <p className="mt-2 max-w-2xl text-slate text-pretty">

@@ -11,7 +11,7 @@ export function MeetAgent() {
     .join("")
 
   return (
-    <section id="agent" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-20">
+    <section id="agent" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-28">
       <div className="max-w-4xl mx-auto flex flex-col sm:flex-row gap-7 sm:gap-10 items-start">
         {/* Placeholder until a headshot is added */}
         <div
