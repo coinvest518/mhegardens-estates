@@ -119,7 +119,7 @@ function OutcomeView({ outcome, firstName, onNavigate }: { outcome: Outcome; fir
         <>
           <p>Most home loans need a score of at least 580. We&apos;ll help you get there:</p>
           <ul className="space-y-1.5">
-            <li className="flex gap-2"><Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" /> Go through your credit report and dispute what&apos;s wrong</li>
+            <li className="flex gap-2"><Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" /> Read your reports with you and show you how to dispute what&apos;s wrong</li>
             <li className="flex gap-2"><Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" /> A simple plan to build your score</li>
             <li className="flex gap-2"><Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" /> Savings and matching programs for your down payment</li>
           </ul>
@@ -369,7 +369,8 @@ export function Qualifier({ onNavigate, initialRole = null }: { onNavigate?: () 
               <Checkbox id="q-consent" checked={contact.consent} onCheckedChange={(v) => { setContact((c) => ({ ...c, consent: v === true })); fix("consent") }} className="mt-0.5" />
               <Label htmlFor="q-consent" className="text-sm font-normal text-muted-foreground leading-snug">
                 I agree to be contacted by {SITE.name} and its partner agent, {SITE.agent.name} of {SITE.agent.company}, by phone,
-                text or email about my request.
+                text or email about my request. See our <a href="/legal/terms" target="_blank" className="underline underline-offset-2">Terms</a> and{" "}
+                <a href="/legal/privacy" target="_blank" className="underline underline-offset-2">Privacy Policy</a>.
               </Label>
             </div>
             {errors.consent && <p className="text-sm text-destructive">{errors.consent}</p>}

@@ -20,16 +20,20 @@ const NVIDIA = { name: "nvidia", url: "https://integrate.api.nvidia.com/v1/chat/
 
 /**
  * OpenAI-compatible chat models, tried in order until one starts answering. Each provider needs its key in Vercel.
- * NVIDIA's Gemma 4 leads: in testing it started answering in under a second and handles Kreyòl well.
- * Rate limits, plan limits (403) and retirements are per model, so a failure just moves on to the next one;
- * only a rejected key (401) skips the rest of that provider. NVIDIA_CHAT_MODEL / MISTRAL_CHAT_MODEL put a model first.
+ * NVIDIA retired Gemma 4 (google/gemma-4-31b-it) on Nov 24, 2026, so Llama 3.3 70B now leads, with Kimi K2 and
+ * Qwen3-Next as NVIDIA backups before Mistral. Rate limits, plan limits (403) and retirements (410) are per model,
+ * so a failure just moves on to the next one; only a rejected key (401) skips the rest of that provider.
+ * NVIDIA_CHAT_MODEL / MISTRAL_CHAT_MODEL put a model first.
  * Avoid "thinking" models here: they can spend the whole answer budget reasoning and send no reply.
  */
 const MODELS = () =>
   [
     { ...NVIDIA, model: process.env.NVIDIA_CHAT_MODEL },
-    { ...NVIDIA, model: "google/gemma-4-31b-it" },
+    { ...NVIDIA, model: "meta/llama-3.3-70b-instruct" },
+    { ...NVIDIA, model: "moonshotai/kimi-k2-instruct" },
     { ...MISTRAL, model: process.env.MISTRAL_CHAT_MODEL },
+    { ...MISTRAL, model: "mistral-small-latest" },
+    { ...NVIDIA, model: "qwen/qwen3-next-80b-a3b-instruct" },
     { ...MISTRAL, model: "mistral-small-latest" },
     { ...MISTRAL, model: "mistral-medium-latest" },
     { ...MISTRAL, model: "open-mistral-nemo" },

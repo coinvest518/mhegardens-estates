@@ -1,9 +1,9 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Home, MapPin, MessageCircle, Tag, TrendingUp } from "lucide-react"
 import { formatDeadline, landBankDeadline } from "@/lib/land-bank"
 import { getLandBankList, summarize } from "@/lib/land-bank-listings"
 import { SITE } from "@/lib/site"
+import { HeroTerrain } from "@/components/hero-terrain"
 
 const ROLES = [
   { href: "/#consult-buyer", icon: Home, label: "I want to buy", hint: "A home or land" },
@@ -18,7 +18,7 @@ export async function HeroSection() {
   const open = new Date() <= deadline
   return (
     <section className="relative overflow-hidden bg-pine text-[#eef4f0]">
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-14 lg:pb-20">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-14 lg:pb-20">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
             <p className="flex items-center gap-2 text-sm text-[#cfe0d7] mb-5">
@@ -63,16 +63,9 @@ export async function HeroSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-2xl border border-white/12">
-              <Image
-                src="/images/hero-home-on-land.webp"
-                alt="A small home on a wooded lot"
-                width={880}
-                height={880}
-                priority
-                sizes="(min-width: 1024px) 600px, 100vw"
-                className="aspect-[16/11] w-full object-cover lg:aspect-[5/6]"
-              />
+            <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-pine-deep aspect-[16/12] lg:aspect-[5/6]">
+              <HeroTerrain className="absolute inset-0" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-pine-deep to-transparent" aria-hidden />
               <Link
                 href="/land-bank"
                 className="group absolute inset-x-3 bottom-3 block rounded-xl bg-white/95 p-4 text-ink shadow-lg backdrop-blur transition-colors hover:bg-white sm:inset-x-5 sm:bottom-5 sm:p-5"

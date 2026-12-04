@@ -96,7 +96,7 @@ export function AuctionHub({
                   <AuctionEventCard event={featured} />
                 </div>
               )}
-              {members}
+              <div id="members" className="scroll-mt-28">{members}</div>
             </div>
           )}
         </div>

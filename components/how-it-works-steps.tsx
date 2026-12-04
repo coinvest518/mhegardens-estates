@@ -9,7 +9,7 @@ const STEPS = [
 
 export function HowItWorksSteps() {
   return (
-    <section id="how-it-works" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-mist scroll-mt-20">
+    <section id="how-it-works" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-mist scroll-mt-28">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl sm:text-4xl font-bold text-pine text-balance max-w-2xl">How it works</h2>
         <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

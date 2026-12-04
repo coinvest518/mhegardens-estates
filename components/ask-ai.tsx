@@ -146,7 +146,7 @@ export function AskAI() {
   const lastIsEmptyAssistant = busy && messages[messages.length - 1]?.role === "assistant" && !messages[messages.length - 1].content
 
   return (
-    <section id="ask" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-16">
+    <section id="ask" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-28">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-5 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-2">
           <h2 className="text-3xl sm:text-4xl font-bold text-pine text-balance">Ask anything about buying land or a home</h2>

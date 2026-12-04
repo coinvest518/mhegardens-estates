@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Navigation } from "@/components/navigation"
 import { SiteFooter } from "@/components/site-footer"
 import { GuideStore } from "@/components/guide-store"
+import { CourseCards } from "@/components/course-cards"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { BUNDLE } from "@/lib/education"
 import { FAQ } from "@/lib/faq"
@@ -31,6 +32,20 @@ export default function EducationPage() {
           </div>
         </section>
 
+        <section id="courses" className="px-5 pb-20 sm:px-6 lg:px-8 scroll-mt-28" aria-labelledby="courses-h">
+          <div className="mx-auto max-w-5xl">
+            <h2 id="courses-h" className="text-3xl font-bold text-pine">
+              Full courses
+            </h2>
+            <p className="mt-2 max-w-2xl text-slate text-pretty">
+              Step-by-step lessons, chat and live calls in our communities on Whop.
+            </p>
+            <div className="mt-6">
+              <CourseCards />
+            </div>
+          </div>
+        </section>
+
         <section className="px-5 pb-20 sm:px-6 lg:px-8" aria-labelledby="lessons">
           <div className="mx-auto max-w-5xl">
             <h2 id="lessons" className="text-3xl font-bold text-pine">
@@ -55,9 +70,9 @@ export default function EducationPage() {
           </div>
         </section>
 
-        <section className="bg-mist px-5 py-20 sm:px-6 lg:px-8" aria-labelledby="store">
+        <section id="store" className="bg-mist px-5 py-20 sm:px-6 lg:px-8 scroll-mt-28" aria-labelledby="store-h">
           <div className="mx-auto max-w-5xl">
-            <h2 id="store" className="text-3xl font-bold text-pine">
+            <h2 id="store-h" className="text-3xl font-bold text-pine">
               Guides you can keep
             </h2>
             <p className="mt-2 max-w-2xl text-slate text-pretty">
@@ -88,3 +103,6 @@ export default function EducationPage() {
     </div>
   )
 }
+
+// Rebuild every 6 hours so the header ticker drops closed auctions.
+export const revalidate = 21600

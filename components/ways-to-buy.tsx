@@ -60,7 +60,7 @@ function WayAction({ action, className }: { action: Action; className: string })
 
 export function WaysToBuy() {
   return (
-    <section id="ways" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-20">
+    <section id="ways" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-28">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10">
           <h2 className="text-3xl sm:text-4xl font-bold text-pine text-balance">Five ways to buy, side by side</h2>

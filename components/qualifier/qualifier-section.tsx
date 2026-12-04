@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site"
 
 export function QualifierSection() {
   return (
-    <section id="consult" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-16">
+    <section id="consult" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-28">
       <div className="max-w-5xl mx-auto grid lg:grid-cols-5 gap-10 items-start">
         <div className="lg:col-span-2">
           <h2 className="text-3xl sm:text-4xl font-bold text-pine text-balance">See if you qualify</h2>

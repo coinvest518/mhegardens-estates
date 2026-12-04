@@ -6,7 +6,7 @@ import { FAQ } from "@/lib/faq"
 
 export function EducationGrid() {
   return (
-    <section id="education" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-mist scroll-mt-20">
+    <section id="education" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-mist scroll-mt-28">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16">
         <div>
           <h2 className="text-3xl sm:text-4xl font-bold text-pine text-balance">Read up first</h2>
