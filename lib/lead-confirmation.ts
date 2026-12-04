@@ -78,14 +78,16 @@ export function confirmationEmail(name: string, outcome: Outcome, account: Accou
       section(
         "Your MHE Gardens account",
         p("We made you a free account with this email so your answers and next steps are saved. Set a password to sign in:") +
-          btn(account.setPasswordLink, "Set your password", "#1d4a3a", "#ffffff"),
+          btn(account.setPasswordLink, "Set your password", "#1d4a3a", "#ffffff") +
+          p(esc("Also yours with your account: Tax Liens & Tax Deeds beginner's field guide (free PDF)")) +
+          p(link(`${SITE.url}/pdfs/tax-liens-tax-deeds.pdf`, "Get the free guide")),
       ),
     )
   }
   sections.push(
     section(
       "Join the community",
-      p(`${link(SITE.community.url, SITE.community.name)} — our free community for land, auction and money tips.`),
+      p(`${link(SITE.community.url, SITE.community.name)} is our $19.99 a month group for tax deed deals, with a forum, chat, and monthly group calls.`),
     ),
   )
 
@@ -122,8 +124,28 @@ ${sections.join("\n")}
   ]
   if (showAuctions) lines.push("", "BROWSE LIVE AUCTIONS", `Auctions International: ${SITE.auctionsInternationalUrl}`, `Our auction list: ${SITE.url}/auctions`)
   if (creditTools.length > 0) lines.push("", "TOOLS THAT HELP BUILD CREDIT", ...creditTools.map((t) => `${t.label}: ${t.href}`))
-  if (account) lines.push("", "YOUR MHE GARDENS ACCOUNT", "We made you a free account with this email. Set a password to sign in:", account.setPasswordLink)
-  lines.push("", "JOIN THE COMMUNITY", `${SITE.community.name}: ${SITE.community.url}`, "", "Questions? Just reply — it comes straight to us.", "", `— The ${SITE.name} team`, SITE.url, SITE.email)
+  if (account) {
+    lines.push(
+      "",
+      "YOUR MHE GARDENS ACCOUNT",
+      "We made you a free account with this email. Set a password to sign in:",
+      account.setPasswordLink,
+      "Also yours with your account: Tax Liens & Tax Deeds beginner's field guide (free PDF)",
+      `Get the free guide: ${SITE.url}/pdfs/tax-liens-tax-deeds.pdf`,
+    )
+  }
+  lines.push(
+    "",
+    "JOIN THE COMMUNITY",
+    `${SITE.community.name} is our $19.99 a month group for tax deed deals, with a forum, chat, and monthly group calls.`,
+    SITE.community.url,
+    "",
+    "Questions? Just reply — it comes straight to us.",
+    "",
+    `— The ${SITE.name} team`,
+    SITE.url,
+    SITE.email,
+  )
 
   return {
     subject: `Your next step — ${SITE.name}`,

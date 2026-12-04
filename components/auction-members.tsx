@@ -103,7 +103,7 @@ export function AuctionMembers({ teasers, sourceCount }: { teasers: AuctionTease
             <a href={SITE.community.url} target="_blank" rel="noreferrer noopener" className="font-semibold text-leaf underline underline-offset-4">
               {SITE.community.name} community<span className="sr-only"> (opens in a new tab)</span>
             </a>{" "}
-            is on Buy Me a Coffee.
+            is our $19.99 a month group for tax deed deals, with a forum, chat, and monthly group calls.
           </p>
         </section>
       </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Loader2, LogOut, CalendarCheck, ClipboardList, HandCoins } from "lucide-react"
+import { Loader2, LogOut, CalendarCheck, ClipboardList, HandCoins, Download } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
@@ -71,6 +71,24 @@ export default function AccountPage() {
                 <CardContent className="text-sm text-muted-foreground">
                   Your qualifier answers (buyer, seller or investor, funds and credit range) will show here once the
                   questionnaire is connected.
+                </CardContent>
+              </Card>
+
+              <Card data-testid="account-pdf-download">
+                <CardHeader className="flex flex-row items-center gap-3 space-y-0">
+                  <Download className="h-5 w-5 text-primary" />
+                  <CardTitle className="text-lg">Tax Liens &amp; Tax Deeds — A Beginner&apos;s Field Guide</CardTitle>
+                </CardHeader>
+                <CardContent className="text-sm text-muted-foreground">
+                  A free 19-page beginner&apos;s field guide to tax sales, redemption, foreclosure, and land due
+                  diligence.{" "}
+                  <a
+                    href="/pdfs/tax-liens-tax-deeds.pdf"
+                    className="font-semibold text-leaf underline underline-offset-4"
+                    download
+                  >
+                    Download the free PDF
+                  </a>
                 </CardContent>
               </Card>
 
