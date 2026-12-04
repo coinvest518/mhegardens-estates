@@ -36,7 +36,7 @@ export async function sendLeadEmail(msg: { subject: string; html: string; replyT
 }
 
 /** Best-effort email to the person who filled the form (needs a verified domain in Resend). */
-export async function sendConfirmation(to: string, sender: string, msg: { subject: string; html: string; replyTo: string }) {
+export async function sendConfirmation(to: string, sender: string, msg: { subject: string; html: string; text?: string; replyTo: string }) {
   const { apiKey } = emailConfig()
   if (!apiKey) return
   try {

@@ -21,6 +21,8 @@ create table if not exists public.leads (
   status      text not null default 'new'   -- new, contacted, booked, signed, closed, lost
 );
 create index if not exists leads_created_at_idx on public.leads (created_at desc);
+-- Firebase account made for the lead on submit (nullable; see supabase/migrations/20261203_leads_firebase_uid.sql)
+alter table public.leads add column if not exists firebase_uid text;
 alter table public.leads enable row level security;
 
 -- AI chat messages (one row per message)

@@ -3,7 +3,7 @@ import { Languages } from "lucide-react"
 import { SITE } from "@/lib/site"
 
 export function MeetAgent() {
-  const { name, company, languages, bookingUrl } = SITE.agent
+  const { name, company, languages, email, bookingUrl } = SITE.agent
   const first = name.split(" ")[0]
   const initials = name
     .split(" ")
@@ -24,6 +24,11 @@ export function MeetAgent() {
           <h2 className="text-3xl sm:text-4xl font-bold text-pine">Meet {first}, our partner agent</h2>
           <p className="mt-2 text-slate">
             {name}, real estate agent with {company}
+          </p>
+          <p className="mt-2">
+            <a href={`mailto:${email}`} className="text-slate hover:text-pine hover:underline underline-offset-4 break-all">
+              {email}
+            </a>
           </p>
           <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1.5 text-sm font-medium text-pine">
             <Languages className="h-4 w-4" aria-hidden /> Speaks {languages}

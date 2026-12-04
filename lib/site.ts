@@ -10,15 +10,16 @@ export const SITE = {
   email: "mhegardens518@gmail.com",
   region: "Upstate New York",
 
-  /** cal.com 30-minute consultation link, shown on qualifier results. TODO: add it. */
   /** Our community and memberships live on Buy Me a Coffee for now (Whop later). */
   community: { name: "Streets 2 Entrepreneurs", url: "https://buymeacoffee.com/streets2entrepreneurs/membership" },
-  consultBookingUrl: "https://cal.com/bookme-daniel/ai-consultation-smb" as string | null,
+  /** "Book a 1 on 1" (cal.com). Every path except credit help books here, unless the agent has her own link. */
+  consultBookingUrl: "https://cal.com/bookme-daniel/book-a-1-on-1" as string | null,
 
   agent: {
     name: "Ruth Dorval",
     company: "Open Doors LLC",
     languages: "English and Haitian Creole",
+    email: "opendoorswithruth@gmail.com",
     /** TODO: Ruth's cal.com link for buyer/seller consults. */
     bookingUrl: null as string | null,
   },
