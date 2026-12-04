@@ -1,5 +1,5 @@
 /**
- * The guides store. Two products live on Buy Me a Coffee (streets2entrepreneurs); one free PDF is on this site.
+ * The guides store. Two products live on Buy Me a Coffee (streets2entrepreneurs); two free PDFs are on this site.
  * Titles, prices and contents match the Buy Me a Coffee listings (checked Nov 5, 2026).
  */
 
@@ -98,6 +98,30 @@ export const PRODUCTS: Product[] = [
       "The basics of affordable home buying",
       "Single-family, multifamily and land sources",
       "Loan programs worth knowing, plus a quick reference directory",
+    ],
+  },
+  {
+    id: "tax-liens-tax-deeds-guide",
+    title: "Tax Liens & Tax Deeds — A Beginner's Field Guide",
+    subtitle: "Tax sales, redemption, foreclosure, and land due diligence",
+    format: "19-page PDF",
+    priceUSD: 0,
+    href: "/pdfs/tax-liens-tax-deeds.pdf",
+    cta: "Download the free PDF",
+    external: false,
+    cover: {
+      src: "/pdfs/tax-liens-tax-deeds-cover.png",
+      width: 745,
+      height: 1053,
+      alt: "Cover of Tax Liens & Tax Deeds — A Beginner's Field Guide",
+    },
+    summary:
+      "A beginner's field guide to tax sales, redemption, foreclosure, and land due diligence — in practical, plain language.",
+    points: [
+      "How unpaid taxes can lead to a tax sale",
+      "Redemption, foreclosure, and what happens after the sale",
+      "How to research a parcel and do land due diligence",
+      "Understand the risk before you bid",
     ],
   },
 ]

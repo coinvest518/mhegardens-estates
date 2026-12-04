@@ -10,8 +10,8 @@ export const SITE = {
   email: "mhegardens518@gmail.com",
   region: "Upstate New York",
 
-  /** Our community and memberships live on Buy Me a Coffee for now (Whop later). */
-  community: { name: "Streets 2 Entrepreneurs", url: "https://buymeacoffee.com/streets2entrepreneurs/membership" },
+  /** Paid membership ($19.99/month) on Whop. */
+  community: { name: "Elite Tax Deed Society", url: "https://whop.com/mhegardens/elite-tax-deed-society" },
   /** "Book a 1 on 1" (cal.com). Every path except credit help books here, unless the agent has her own link. */
   consultBookingUrl: "https://cal.com/bookme-daniel/book-a-1-on-1" as string | null,
 

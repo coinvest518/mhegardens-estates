@@ -61,7 +61,7 @@ export default function EducationPage() {
               Guides you can keep
             </h2>
             <p className="mt-2 max-w-2xl text-slate text-pretty">
-              Two are free. The bundle is three ebooks for ${BUNDLE.priceUSD}, sold through Buy Me a Coffee.
+              Three are free. The bundle is three ebooks for ${BUNDLE.priceUSD}, sold through Buy Me a Coffee.
             </p>
             <div className="mt-8">
               <GuideStore />

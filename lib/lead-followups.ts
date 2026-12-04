@@ -43,7 +43,7 @@ function day5(first: string, outcome: Outcome) {
       <p>Here's a free guide that fits where you are: <strong>${esc(g.title)}</strong> — ${esc(g.why)}</p>
       ${button(g.href, "Get the free guide")}
       <p>Want the full playbook? The <a href="${BUNDLE.buyLink}">${esc(BUNDLE.title)}</a> is $${BUNDLE.priceUSD} for three ebooks on buying land and building wealth without banks.</p>
-      <p>You can also join our free community, <a href="${SITE.community.url}">${esc(SITE.community.name)}</a>, for land, auction and money tips.</p>
+      <p>You can also join <a href="${SITE.community.url}">${esc(SITE.community.name)}</a>, our $19.99 a month group for tax deed deals, with a forum, chat, and monthly group calls.</p>
       <p>— The ${esc(SITE.name)} team</p>
     `,
   }
