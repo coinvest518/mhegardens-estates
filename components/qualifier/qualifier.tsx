@@ -19,6 +19,7 @@ import {
   type Role,
 } from "@/lib/qualifier"
 import { SITE } from "@/lib/site"
+import { bookingFor, bookingLabel } from "@/lib/lead-links"
 import { useAuth } from "@/components/auth-provider"
 
 type ContactState = { name: string; phone: string; email: string; consent: boolean; website: string }
@@ -72,8 +73,11 @@ function WeWillCall() {
 }
 
 function OutcomeView({ outcome, firstName, onNavigate }: { outcome: Outcome; firstName: string; onNavigate?: () => void }) {
-  const { agent, creditHelp, consultBookingUrl } = SITE
-  const agentBooking = agent.bookingUrl ?? consultBookingUrl
+  const { agent, creditHelp } = SITE
+  const book = (o: Outcome) => {
+    const href = bookingFor(o)
+    return href ? <BookingButton href={href} label={bookingLabel(o)} /> : <WeWillCall />
+  }
 
   const content: Record<Outcome, { title: string; body: React.ReactNode; actions: React.ReactNode }> = {
     agent: {
@@ -91,7 +95,7 @@ function OutcomeView({ outcome, firstName, onNavigate }: { outcome: Outcome; fir
           <p>We&apos;ll also check which down payment matching programs you qualify for — they can stretch your savings.</p>
         </>
       ),
-      actions: agentBooking ? <BookingButton href={agentBooking} label={`Book with ${agent.name.split(" ")[0]}`} /> : <WeWillCall />,
+      actions: book("agent"),
     },
     "agent-fha": {
       title: `${firstName}, you can likely start with FHA or a first-time buyer program`,
@@ -107,7 +111,7 @@ function OutcomeView({ outcome, firstName, onNavigate }: { outcome: Outcome; fir
           </p>
         </>
       ),
-      actions: agentBooking ? <BookingButton href={agentBooking} label={`Book with ${agent.name.split(" ")[0]}`} /> : <WeWillCall />,
+      actions: book("agent-fha"),
     },
     credit: {
       title: `${firstName}, let's get your credit ready first`,
@@ -127,7 +131,7 @@ function OutcomeView({ outcome, firstName, onNavigate }: { outcome: Outcome; fir
       ),
       actions: (
         <>
-          {creditHelp.bookingUrl ? <BookingButton href={creditHelp.bookingUrl} label="Book a credit help call" /> : <WeWillCall />}
+          {book("credit")}
           {creditHelp.affiliateLinks.length > 0 && (
             <div className="space-y-2">
               <p className="text-sm font-semibold text-foreground">Tools that help build credit</p>
@@ -166,7 +170,7 @@ function OutcomeView({ outcome, firstName, onNavigate }: { outcome: Outcome; fir
       ),
       actions: (
         <>
-          {consultBookingUrl ? <BookingButton href={consultBookingUrl} label="Book your free call" /> : <WeWillCall />}
+          {book("alt-path")}
           <Button asChild variant="outline" className="w-full border-primary text-primary hover:bg-primary/10">
             <Link href="/auctions" onClick={onNavigate}>
               <Gavel className="mr-2 h-4 w-4" /> See upcoming auctions
@@ -183,14 +187,14 @@ function OutcomeView({ outcome, firstName, onNavigate }: { outcome: Outcome; fir
           you&apos;re behind on taxes or payments, or inherited the property.
         </p>
       ),
-      actions: agentBooking ? <BookingButton href={agentBooking} label="Book your free call" /> : <WeWillCall />,
+      actions: book("seller"),
     },
     investor: {
       title: `${firstName}, let's find your next deal`,
       body: <p>On your call we go over upcoming auctions, land bank listings and off-market properties — and run the numbers before you buy.</p>,
       actions: (
         <>
-          {consultBookingUrl ? <BookingButton href={consultBookingUrl} label="Book your free call" /> : <WeWillCall />}
+          {book("investor")}
           <Button asChild variant="outline" className="w-full border-primary text-primary hover:bg-primary/10">
             <Link href="/auctions" onClick={onNavigate}>
               <Gavel className="mr-2 h-4 w-4" /> See upcoming auctions

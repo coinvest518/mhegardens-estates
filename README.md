@@ -21,3 +21,4 @@ npm run dev
 | --- | --- |
 | `RESEND_API_KEY`, `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL` | Consultation form emails |
 | `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID` | User sign-in (Firebase Auth). If these are missing, the sign-in button is hidden. |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | Server only. The whole Firebase service account key JSON (Firebase console → Project settings → Service accounts → Generate new private key). When set, each new qualifier lead gets a site account (no password) and a set-password link in their confirmation email. When missing, this step is skipped. |

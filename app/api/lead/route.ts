@@ -13,6 +13,21 @@ import { SITE } from "@/lib/site"
 import { getSupabase } from "@/lib/supabase-server"
 import { scheduleLeadFollowups } from "@/lib/lead-followups"
 import { FALLBACK_FROM } from "@/lib/send-lead-email"
+import { confirmationEmail } from "@/lib/lead-confirmation"
+import { ensureLeadAccount, type LeadAccount } from "@/lib/firebase-admin"
+
+/** Firebase must never hold up or break the lead: cap it and swallow errors. */
+async function leadAccount(email: string, name: string): Promise<LeadAccount | null> {
+  try {
+    return await Promise.race([
+      ensureLeadAccount(email, name),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 8000)),
+    ])
+  } catch (err) {
+    console.warn("[lead] firebase account threw", err instanceof Error ? err.message : "unknown")
+    return null
+  }
+}
 
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
@@ -35,38 +50,6 @@ function leadEmail(d: Submission, outcome: Outcome) {
       ${answers}
       ${d.message ? `<p><strong>Message:</strong><br/>${escape(d.message).replace(/\n/g, "<br/>")}</p>` : ""}
       <p style="color:#666;font-size:12px;margin-top:12px">Agreed to be contacted by ${escape(SITE.name)} and its partner agent.</p>
-    `,
-  }
-}
-
-function confirmationEmail(d: Submission, outcome: Outcome) {
-  const first = escape(d.name.trim().split(/\s+/)[0])
-  const agentFirst = SITE.agent.name.split(" ")[0]
-  const next: Record<Outcome, string> = {
-    agent: `You look ready to work with an agent. Our partner agent ${SITE.agent.name} (${SITE.agent.company}) will help you get pre-approved, find the right place and close.`,
-    "agent-fha": `With a 580–679 score, FHA and first-time buyer programs are the usual way in. ${agentFirst} will go over the programs that fit you, including down payment matching.`,
-    credit: `Let's get your credit ready first. We'll go through your report with you and build a plan to raise your score. In the meantime, county tax auctions and land bank properties don't use a credit check.`,
-    "alt-path": `We'll help you buy through county tax auctions or the land bank — no credit check needed.`,
-    seller: `We'll talk through listing your property with ${SITE.agent.name} or a fast, as-is offer.`,
-    investor: `We'll go over upcoming auctions, land bank listings and the numbers before you buy.`,
-  }
-  const booking =
-    outcome === "credit"
-      ? SITE.creditHelp.bookingUrl
-      : outcome === "agent" || outcome === "agent-fha" || outcome === "seller"
-        ? SITE.agent.bookingUrl ?? SITE.consultBookingUrl
-        : SITE.consultBookingUrl
-  const cta = booking
-    ? `<p><a href="${booking}" style="display:inline-block;background:#edba2f;color:#17201d;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Pick a time for your free call</a></p>`
-    : `<p>We'll call or text you within one business day to set up your free 30-minute call.</p>`
-  return {
-    subject: `Your next step — ${SITE.name}`,
-    replyTo: SITE.email,
-    html: `
-      <p>Hi ${first},</p>
-      <p>Thanks for answering our questions. ${escape(next[outcome])}</p>
-      ${cta}
-      <p>— The ${escape(SITE.name)} team<br/>${escape(SITE.email)}</p>
     `,
   }
 }
@@ -118,10 +101,18 @@ export async function POST(req: Request) {
     if (error) console.warn("[lead] supabase update failed", error.message)
   }
 
-  // 3) Confirmation to the person (only works once a domain is verified in Resend)
-  await sendConfirmation(data.email, sentFrom, confirmationEmail(data, outcome))
+  // 3) Site account (Firebase), best-effort. New users get a set-password link in the confirmation.
+  const account = await leadAccount(data.email, data.name)
+  if (account && db && leadId) {
+    const { error } = await db.from("leads").update({ firebase_uid: account.uid }).eq("id", leadId)
+    if (error) console.warn("[lead] saving firebase_uid failed", error.message)
+  }
 
-  // 4) Day-2 and day-5 follow-ups (skipped on Resend's test sender, which can't reach visitors)
+  // 4) Confirmation to the person (only works once a domain is verified in Resend)
+  const invite = account?.created && account.setPasswordLink ? { setPasswordLink: account.setPasswordLink } : null
+  await sendConfirmation(data.email, sentFrom, confirmationEmail(data.name, outcome, invite))
+
+  // 5) Day-2 and day-5 follow-ups (skipped on Resend's test sender, which can't reach visitors)
   if (sentFrom !== FALLBACK_FROM) await scheduleLeadFollowups(data.email, data.name, outcome, sentFrom)
   else console.warn("[lead] visitor emails skipped: verify your domain in Resend and set LEAD_FROM_EMAIL")
 
