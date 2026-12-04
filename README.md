@@ -1,4 +1,6 @@
-# MHE Gardens — mhegardens.vercel.app
+# MHE Gardens — mhegardens.xyz
+
+Hosted on Vercel project `mhe-estates-investing`. Pushes to `main` deploy to production.
 
 Land and home buying site for Upstate New York: ways to buy (mortgage, first-time buyer and down payment matching programs, county tax auctions, land bank, fix and flip), help for sellers and investors, credit help, guides, and a free-consultation form.
 
