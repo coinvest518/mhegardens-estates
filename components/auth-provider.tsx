@@ -27,6 +27,20 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
+/** Tell the server this member is on the site (saved in Supabase). Once per browser session per account. */
+function reportMemberSeen(u: User) {
+  const key = `mhe-seen-${u.uid}`
+  try {
+    if (sessionStorage.getItem(key)) return
+    sessionStorage.setItem(key, "1")
+  } catch {
+    // storage blocked: report anyway
+  }
+  u.getIdToken()
+    .then((token) => fetch("/api/members/seen", { method: "POST", headers: { Authorization: `Bearer ${token}` } }))
+    .catch(() => {})
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
@@ -40,6 +54,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const unsub = onAuthStateChanged(getFirebaseAuth(), (u) => {
       setUser(u)
       setLoading(false)
+      if (u) reportMemberSeen(u)
     })
     return unsub
   }, [])

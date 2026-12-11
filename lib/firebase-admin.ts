@@ -90,3 +90,51 @@ export async function ensureLeadAccount(email: string, name: string): Promise<Le
     return null
   }
 }
+
+export type FirebaseAccount = {
+  uid: string
+  email: string | null
+  name: string | null
+  provider: string | null
+  createdAt: string | null
+  lastSignInAt: string | null
+}
+
+function toAccount(u: import("firebase-admin/auth").UserRecord): FirebaseAccount {
+  const iso = (s: string | undefined) => (s ? new Date(s).toISOString() : null)
+  return {
+    uid: u.uid,
+    email: u.email ?? null,
+    name: u.displayName ?? null,
+    provider: u.providerData[0]?.providerId ?? (u.passwordHash ? "password" : null),
+    createdAt: iso(u.metadata.creationTime),
+    lastSignInAt: iso(u.metadata.lastSignInTime),
+  }
+}
+
+/** One Firebase account by uid, or null if Firebase isn't set up or the lookup fails. */
+export async function getFirebaseAccount(uid: string): Promise<FirebaseAccount | null> {
+  const app = adminApp()
+  if (!app) return null
+  try {
+    return toAccount(await getAuth(app).getUser(uid))
+  } catch (err) {
+    console.warn("[firebase-admin] getUser failed", (err as { code?: string }).code ?? "unknown")
+    return null
+  }
+}
+
+/** Every Firebase account in the project, 1000 per page. Null if Firebase isn't set up. Throws on API errors. */
+export async function listAllFirebaseAccounts(): Promise<FirebaseAccount[] | null> {
+  const app = adminApp()
+  if (!app) return null
+  const auth = getAuth(app)
+  const out: FirebaseAccount[] = []
+  let pageToken: string | undefined
+  do {
+    const page = await auth.listUsers(1000, pageToken)
+    for (const u of page.users) out.push(toAccount(u))
+    pageToken = page.pageToken
+  } while (pageToken)
+  return out
+}
