@@ -3,7 +3,6 @@ import { HeroSection } from "@/components/hero-section"
 import { AskAI } from "@/components/ask-ai"
 import { WaysToBuy } from "@/components/ways-to-buy"
 import { HowItWorksSteps } from "@/components/how-it-works-steps"
-import { WhoWeHelp } from "@/components/who-we-help"
 import { CreditHelp } from "@/components/credit-help"
 import { MeetAgent } from "@/components/meet-agent"
 import { EducationGrid } from "@/components/education-grid"
@@ -19,12 +18,11 @@ export default function HomePage() {
       <Navigation />
       <main>
         <HeroSection />
-        <AskAI />
         <WaysToBuy />
         <HowItWorksSteps />
-        <WhoWeHelp />
         <CreditHelp />
         <MeetAgent />
+        <AskAI />
         <EducationGrid />
         <QualifierSection />
       </main>

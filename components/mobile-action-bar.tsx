@@ -4,12 +4,12 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { MessageCircle } from "lucide-react"
 
-/** Phone-only bar pinned to the bottom: the two things people come to do. Shows after the first screen. */
+/** Phone-only bar pinned to the bottom: the two things people come to do. Shows once the first screen (and its own buttons) has scrolled away, so two gold buttons never compete. */
 export function MobileActionBar() {
   const [show, setShow] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 320)
+    const onScroll = () => setShow(window.scrollY > 640)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)

@@ -163,9 +163,13 @@ export default async function LandBankPage() {
               From the Land Bank&apos;s Property Purchase Application and its website. Only complete applications get
               reviewed.
             </p>
-            <ol className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
+            {/* One column, joined by a line, so the 8 steps read in order (uniform connectedness). */}
+            <ol className="mt-8 max-w-3xl">
               {LAND_BANK_STEPS.map((s, i) => (
-                <li key={s.title} className="flex gap-4">
+                <li
+                  key={s.title}
+                  className="relative flex gap-4 pb-8 last:pb-0 before:absolute before:left-[17px] before:top-10 before:bottom-1 before:w-0.5 before:bg-pine/20 last:before:hidden"
+                >
                   <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-pine font-display text-lg font-bold text-goldenrod" aria-hidden>
                     {i + 1}
                   </span>

@@ -14,7 +14,11 @@ export function HowItWorksSteps() {
         <h2 className="text-3xl sm:text-4xl font-bold text-pine text-balance max-w-2xl">How it works</h2>
         <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="relative pl-14 lg:pl-0 lg:pt-14">
+            // Steps are joined by a line (uniform connectedness): down the left on phones, across the top on desktop.
+            <li
+              key={s.title}
+              className="relative pl-14 lg:pl-0 lg:pt-14 before:absolute before:left-5 before:top-11 before:-bottom-7 before:w-0.5 before:bg-pine/20 last:before:hidden sm:before:hidden lg:before:block lg:before:left-12 lg:before:top-5 lg:before:bottom-auto lg:before:-right-6 lg:before:h-0.5 lg:before:w-auto lg:last:before:hidden"
+            >
               <span
                 className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full bg-pine font-display text-lg font-bold text-goldenrod"
                 aria-hidden
