@@ -5,21 +5,18 @@ import { SITE } from "@/lib/site"
 export function MeetAgent() {
   const { name, company, languages, email, bookingUrl } = SITE.agent
   const first = name.split(" ")[0]
-  const initials = name
-    .split(" ")
-    .map((p) => p[0])
-    .join("")
 
   return (
     <section id="agent" className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 scroll-mt-28">
       <div className="max-w-4xl mx-auto flex flex-col sm:flex-row gap-7 sm:gap-10 items-start">
-        {/* Placeholder until a headshot is added */}
-        <div
-          className="flex-shrink-0 flex h-28 w-28 sm:h-36 sm:w-36 items-center justify-center rounded-2xl bg-pine font-display text-4xl font-bold text-goldenrod"
-          aria-hidden
-        >
-          {initials}
-        </div>
+        {/* Her business logo (Open Doors LLC). Swap for a headshot when one is available. */}
+        <img
+          src="/brand/open-doors-logo.svg"
+          alt={`${company} logo`}
+          width={144}
+          height={144}
+          className="flex-shrink-0 h-28 w-28 sm:h-36 sm:w-36 rounded-2xl shadow-sm"
+        />
         <div>
           <h2 className="text-3xl sm:text-4xl font-bold text-pine">Meet {first}, our partner agent</h2>
           <p className="mt-2 text-slate">

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-labelledby="t">
+  <title id="t">Open Doors LLC, Ruth Dorval, real estate</title>
+  <rect width="300" height="300" rx="40" fill="#1f3b57"/>
+  <!-- warm light through the open doorway -->
+  <polygon points="118,58 182,58 182,196 118,196" fill="#fbe7b0"/>
+  <!-- door frame -->
+  <rect x="114" y="54" width="72" height="146" rx="3" fill="none" stroke="#f6f1e7" stroke-width="8"/>
+  <!-- the door, swung open on its left hinge -->
+  <polygon points="118,58 152,70 152,204 118,196" fill="#e9b949"/>
+  <polygon points="118,58 152,70 152,204 118,196" fill="none" stroke="#c9971a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="145" cy="138" r="4" fill="#1f3b57"/>
+  <!-- step -->
+  <rect x="100" y="200" width="100" height="8" rx="2" fill="#f6f1e7"/>
+  <text x="150" y="252" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="3" fill="#f6f1e7">OPEN DOORS</text>
+  <text x="150" y="277" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="5" fill="#e9b949">REAL ESTATE · LLC</text>
+</svg>

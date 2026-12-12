@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, Home, MapPin, MessageCircle, Tag, TrendingUp } fro
 import { formatDeadline, landBankDeadline } from "@/lib/land-bank"
 import { getLandBankList, summarize } from "@/lib/land-bank-listings"
 import { SITE } from "@/lib/site"
+import { PHOTOS as STOCK, img } from "@/lib/photos"
 
 // "I want to buy" is the main path, so it is styled as the default pick (default effect, Von Restorff).
 const ROLES = [
@@ -12,11 +13,11 @@ const ROLES = [
   { href: "/#consult-investor", icon: TrendingUp, label: "I want to invest", hint: "Auctions, flips, rentals", primary: false },
 ]
 
-// Real photos of the goal: land, and a small home on it.
+// Photos of the goal: land, a vacant lot, and a small home on it. The vacant lot photo is from Unsplash (lib/photos.ts).
 const PHOTOS = [
   { src: "/images/hero-home-on-land.webp", alt: "A small cabin on a wooded lot", label: "Land in the trees" },
   { src: "/images/home-with-a-view.webp", alt: "A tiny home on a grassy hillside lot with a mountain view", label: "Tiny home on acreage" },
-  { src: "/images/home-by-the-water.webp", alt: "A small home's deck looking out over a lake", label: "Room by the water" },
+  { src: img(STOCK.openLand, 900, 900), alt: STOCK.openLand.alt, label: "Open land, ready to build" },
 ]
 
 const TRUST = ["Free 30-minute call", "No credit check to start", "English and Kreyòl"]

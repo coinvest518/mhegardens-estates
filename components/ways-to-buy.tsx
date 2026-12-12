@@ -1,11 +1,14 @@
 import Link from "next/link"
 import { AskButton } from "@/components/ask-button"
+import { PHOTOS, img, type Photo } from "@/lib/photos"
 
 type Action = { kind: "link"; href: string; label: string } | { kind: "ask"; question: string; label: string }
 
-const WAYS: { name: string; what: string; credit: string; money: string; speed: string; action: Action }[] = [
+// Each way gets a photo of what you'd be buying (recognition over recall).
+const WAYS: { name: string; photo: Photo; what: string; credit: string; money: string; speed: string; action: Action }[] = [
   {
     name: "Mortgage",
+    photo: PHOTOS.newHome,
     what: "Buy a listed home or lot through a lender, with our partner agent.",
     credit: "About 680+ for conventional loans. FHA and first-time programs can start near 580.",
     money: "A down payment — FHA can be 3.5% with 580+. Less score usually means more down.",
@@ -14,6 +17,7 @@ const WAYS: { name: string; what: string; credit: string; money: string; speed: 
   },
   {
     name: "Down payment matching",
+    photo: PHOTOS.firstKeys,
     what: "Programs that add money to what you save, so you reach your down payment sooner.",
     credit: "Depends on the program. Many are for first-time buyers.",
     money: "Your savings, matched. Income limits often apply.",
@@ -22,6 +26,7 @@ const WAYS: { name: string; what: string; credit: string; money: string; speed: 
   },
   {
     name: "County tax auction",
+    photo: PHOTOS.auctionHouse,
     what: "Counties sell tax-foreclosed land and houses online, mostly spring through fall.",
     credit: "No credit check.",
     money: "Cash. A deposit when you win, then the full price soon after.",
@@ -30,6 +35,7 @@ const WAYS: { name: string; what: string; credit: string; money: string; speed: 
   },
   {
     name: "Land bank",
+    photo: PHOTOS.vacantLand,
     what: "A nonprofit sells vacant lots and houses to buyers who apply with a plan.",
     credit: "They review your application, your plan and proof of funds — not a bidding war.",
     money: "Often low prices, plus money to fix the property up.",
@@ -38,6 +44,7 @@ const WAYS: { name: string; what: string; credit: string; money: string; speed: 
   },
   {
     name: "Fix and flip",
+    photo: PHOTOS.fixerUpper,
     what: "Buy a property that needs work, fix it, then sell or rent it.",
     credit: "Cash or a private / hard-money lender.",
     money: "Purchase plus repairs. We run the numbers with you first.",
@@ -45,6 +52,9 @@ const WAYS: { name: string; what: string; credit: string; money: string; speed: 
     action: { kind: "link", href: "/#consult-investor", label: "Talk about a flip" },
   },
 ]
+
+// One credit per photographer.
+const CREDITS = WAYS.map((w) => w.photo).filter((p, i, all) => all.findIndex((q) => q.by === p.by) === i)
 
 function WayAction({ action, className }: { action: Action; className: string }) {
   return action.kind === "link" ? (
@@ -85,6 +95,14 @@ export function WaysToBuy() {
               {WAYS.map((w) => (
                 <tr key={w.name} className="align-top">
                   <th scope="row" className="px-5 py-5">
+                    <img
+                      src={img(w.photo, 360, 225)}
+                      alt={w.photo.alt}
+                      width={176}
+                      height={110}
+                      loading="lazy"
+                      className="mb-3 aspect-[8/5] w-full max-w-[176px] rounded-lg object-cover bg-mist"
+                    />
                     <span className="block font-display text-lg font-semibold text-pine">{w.name}</span>
                     <span className="block mt-1 font-normal text-sm text-slate">{w.what}</span>
                     <WayAction action={w.action} className="mt-3 inline-block text-left text-sm font-semibold text-leaf underline underline-offset-4 decoration-leaf/40 hover:decoration-leaf" />
@@ -102,8 +120,16 @@ export function WaysToBuy() {
         <div className="md:hidden space-y-3">
           {WAYS.map((w) => (
             <details key={w.name} className="group rounded-xl border border-border bg-card open:shadow-sm">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden">
-                <span>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-3 [&::-webkit-details-marker]:hidden">
+                <img
+                  src={img(w.photo, 192, 192)}
+                  alt={w.photo.alt}
+                  width={72}
+                  height={72}
+                  loading="lazy"
+                  className="h-[72px] w-[72px] flex-shrink-0 rounded-lg object-cover bg-mist"
+                />
+                <span className="flex-1">
                   <span className="block font-display text-lg font-semibold text-pine">{w.name}</span>
                   <span className="block text-sm text-slate">{w.what}</span>
                 </span>
@@ -144,6 +170,17 @@ export function WaysToBuy() {
           </AskButton>
         </div>
         <p className="mt-3 text-sm text-slate">Credit and down payment rules vary by lender and program.</p>
+        <p className="mt-1 text-xs text-slate/80">
+          Photos on Unsplash by{" "}
+          {CREDITS.map((c, i) => (
+            <span key={c.by}>
+              <a href={c.byUrl} target="_blank" rel="noreferrer noopener" className="underline underline-offset-2 hover:text-pine">
+                {c.by}
+              </a>
+              {i < CREDITS.length - 1 ? ", " : "."}
+            </span>
+          ))}
+        </p>
       </div>
     </section>
   )
